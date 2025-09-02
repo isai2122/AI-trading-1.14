@@ -779,17 +779,25 @@ async def shutdown_event():
     
     logger.info("🛑 Servidor TradingAI Pro - MIRA ENHANCED v2.0 REAL detenido")
 
-# Serve static files (React build)
+# Serve static files (React build) para Render
 static_dir = Path(__file__).parent.parent / "frontend" / "build"
 if static_dir.exists():
     app.mount("/static", StaticFiles(directory=static_dir / "static"), name="static")
     
     @app.get("/{catchall:path}")
     async def serve_react_app(catchall: str):
+        # No servir archivos para rutas de API
+        if catchall.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        
         index_file = static_dir / "index.html"
         if index_file.exists():
             return FileResponse(index_file)
         return {"message": "Frontend not built"}
+else:
+    @app.get("/")
+    async def root():
+        return {"message": "TradingAI Pro - MIRA Enhanced v2.0", "status": "Backend running", "frontend": "Build frontend with 'yarn build'"}
 
 if __name__ == "__main__":
     import os
