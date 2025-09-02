@@ -1,15 +1,20 @@
 services:
   - type: web
-    name: tradig-realtime
+    name: tradingai-pro-mira
     env: docker
     plan: starter
+    region: oregon
+    branch: main
     dockerfilePath: ./Dockerfile
     envVars:
       - key: MONGO_URL
         value: mongodb://localhost:27017
-      - key: REACT_APP_BACKEND_URL
-        fromService:
-          type: web
-          name: tradig-realtime
-          property: host
+      - key: DB_NAME
+        value: tradingai
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: NODE_ENV
+        value: production
+      - key: PYTHONPATH
+        value: /app/backend:/app
     healthCheckPath: /api/health
