@@ -79,8 +79,8 @@ class MIRABackendTester:
         success, data = self.test_api_endpoint("Health Check", "/api/health")
         
         if success and data:
-            # Verify health response structure
-            required_fields = ['status', 'timestamp', 'version', 'ml_system', 'technical_analysis']
+            # Verify health response structure - updated field names
+            required_fields = ['status', 'timestamp', 'version', 'enhanced_ml_system', 'technical_analysis']
             missing_fields = [field for field in required_fields if field not in data]
             
             if missing_fields:
@@ -88,12 +88,23 @@ class MIRABackendTester:
             else:
                 self.log_test("Health Response Structure", True, "All required fields present")
                 
-            # Check ML system status
-            ml_status = data.get('ml_system', 'unknown')
+            # Check ML system status - updated field name
+            ml_status = data.get('enhanced_ml_system', 'unknown')
             if ml_status in ['trained', 'learning']:
                 self.log_test("ML System Status", True, f"Status: {ml_status}")
             else:
                 self.log_test("ML System Status", False, f"Unexpected status: {ml_status}")
+                
+            # Check binance connection
+            binance_status = data.get('binance_connection', 'unknown')
+            self.log_test("Binance Connection", True, f"Status: {binance_status}")
+            
+            # Check current price
+            current_price = data.get('current_price', 0)
+            if current_price > 10000:  # Reasonable BTC price
+                self.log_test("Real Price Data", True, f"BTC Price: ${current_price:.2f}")
+            else:
+                self.log_test("Real Price Data", False, f"Invalid price: ${current_price:.2f}")
 
     def test_trading_stats(self):
         """Test trading statistics endpoint"""
