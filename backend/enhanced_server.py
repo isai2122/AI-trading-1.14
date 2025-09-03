@@ -24,7 +24,7 @@ import logging
 from technical_analysis import analyzer
 from enhanced_ml_system import initialize_enhanced_ml_system, enhanced_ml_system
 from advanced_ai_system import initialize_error_learning_system, error_learning_system
-from binance_real_client import binance_real_client  # NUEVO: Cliente 100% REAL alternativo
+from binance_real_client import binance_real_client  # Cliente 100% REAL de Binance
 
 # Configurar logging
 logging.basicConfig(level=logging.INFO)
