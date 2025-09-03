@@ -24,7 +24,7 @@ import logging
 from technical_analysis import analyzer
 from enhanced_ml_system import initialize_enhanced_ml_system, enhanced_ml_system
 from advanced_ai_system import initialize_error_learning_system, error_learning_system
-from alternative_real_client import alternative_real_client  # NUEVO: Cliente 100% REAL alternativo
+from binance_real_client import binance_real_client  # NUEVO: Cliente 100% REAL alternativo
 
 # Configurar logging
 logging.basicConfig(level=logging.INFO)
@@ -160,7 +160,7 @@ async def health_check():
     """Verificación de salud del sistema con datos REALES"""
     system_status = "trained" if enhanced_ml_system and enhanced_ml_system.is_trained else "learning"
     error_learning_status = "active" if error_learning_system else "inactive"
-    binance_status = "connected" if alternative_real_client.is_connected else "disconnected"
+    binance_status = "connected" if binance_real_client.is_connected else "disconnected"
     
     return {
         "status": "healthy", 
@@ -169,9 +169,9 @@ async def health_check():
         "enhanced_ml_system": system_status,
         "error_learning_system": error_learning_status,
         "binance_connection": binance_status,
-        "current_price": alternative_real_client.get_current_price(),
-        "price_change_24h": alternative_real_client.get_price_change_24h(),
-        "volume_24h": alternative_real_client.get_volume_24h(),
+        "current_price": binance_real_client.get_current_price(),
+        "price_change_24h": binance_real_client.get_price_change_24h(),
+        "volume_24h": binance_real_client.get_volume_24h(),
         "connected_clients": len(connected_websockets),
         "technical_analysis": "active",
         "data_source": "100% REAL BINANCE DATA"
@@ -180,15 +180,15 @@ async def health_check():
 @app.get("/api/realtime-price")
 async def get_realtime_price():
     """Obtener precio REAL en tiempo real"""
-    current_price = alternative_real_client.get_current_price()
-    latest_kline = alternative_real_client.get_latest_kline()
+    current_price = binance_real_client.get_current_price()
+    latest_kline = binance_real_client.get_latest_kline()
     
     return {
         "price": current_price,
-        "price_change_24h": alternative_real_client.get_price_change_24h(),
-        "volume_24h": alternative_real_client.get_volume_24h(),
+        "price_change_24h": binance_real_client.get_price_change_24h(),
+        "volume_24h": binance_real_client.get_volume_24h(),
         "kline": latest_kline,
-        "connected": alternative_real_client.is_connected,
+        "connected": binance_real_client.is_connected,
         "timestamp": datetime.utcnow().isoformat(),
         "source": "100% REAL BINANCE"
     }
@@ -312,7 +312,7 @@ async def get_advanced_trading_stats():
             ml_accuracy=ml_accuracy,
             learning_samples=learning_samples,
             progress_to_90_percent=progress_to_90,
-            realtime_connection=alternative_real_client.is_connected
+            realtime_connection=binance_real_client.is_connected
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -346,16 +346,16 @@ async def get_enhanced_market_data():
                     logger.error(f"Error en predicción ML: {e}")
             
             # Añadir datos REALES en tiempo real
-            realtime_data = alternative_real_client.get_latest_kline()
+            realtime_data = binance_real_client.get_latest_kline()
             
             return {
                 "technical_analysis": technical_analysis,
                 "ml_prediction": ml_prediction,
                 "realtime_data": realtime_data,
-                "realtime_connected": alternative_real_client.is_connected,
-                "current_price": alternative_real_client.get_current_price(),
-                "price_change_24h": alternative_real_client.get_price_change_24h(),
-                "volume_24h": alternative_real_client.get_volume_24h(),
+                "realtime_connected": binance_real_client.is_connected,
+                "current_price": binance_real_client.get_current_price(),
+                "price_change_24h": binance_real_client.get_price_change_24h(),
+                "volume_24h": binance_real_client.get_volume_24h(),
                 "timestamp": datetime.utcnow(),
                 "status": "success",
                 "system_version": "MIRA_Enhanced_v2.0_REAL",
@@ -372,8 +372,8 @@ async def get_binance_klines(symbol: str = "BTCUSDT", interval: str = "1m", limi
     """Proxy para datos REALES de Binance con cache inteligente"""
     try:
         # Usar datos históricos REALES del cliente
-        if alternative_real_client.is_connected:
-            historical_data = await alternative_real_client.get_historical_klines_real(interval, limit)
+        if binance_real_client.is_connected:
+            historical_data = await binance_real_client.get_historical_klines_real(interval, limit)
             if historical_data:
                 return {"data": historical_data, "success": True, "source": "binance_real"}
         
@@ -450,7 +450,7 @@ simulation_task = None
 async def get_current_btc_price_real():
     """Get current BTC price from REAL Binance data"""
     # Usar precio REAL del cliente WebSocket
-    real_price = alternative_real_client.get_current_price()
+    real_price = binance_real_client.get_current_price()
     if real_price > 0:
         return real_price
     
@@ -546,9 +546,9 @@ async def generate_real_simulation():
             "ml_prediction": ml_prediction,
             "learning_feedback": None,
             "real_market_data": {
-                "binance_kline": alternative_real_client.get_latest_kline(),
-                "price_change_24h": alternative_real_client.get_price_change_24h(),
-                "volume_24h": alternative_real_client.get_volume_24h(),
+                "binance_kline": binance_real_client.get_latest_kline(),
+                "price_change_24h": binance_real_client.get_price_change_24h(),
+                "volume_24h": binance_real_client.get_volume_24h(),
                 "source": "100% REAL BINANCE"
             }
         }
@@ -630,7 +630,7 @@ async def close_real_simulation():
             "real_close_data": {
                 "close_price": current_price,
                 "price_change_real": price_change,
-                "binance_kline": alternative_real_client.get_latest_kline(),
+                "binance_kline": binance_real_client.get_latest_kline(),
                 "source": "100% REAL BINANCE"
             }
         }
@@ -682,7 +682,7 @@ async def real_simulation_generator():
             cycle_count += 1
             
             # Verificar que tenemos conexión REAL
-            if not alternative_real_client.is_connected:
+            if not binance_real_client.is_connected:
                 logger.warning("⚠️ Sin conexión REAL a Binance, esperando...")
                 await asyncio.sleep(30)
                 continue
@@ -711,7 +711,7 @@ async def real_simulation_generator():
                         accuracy = prediction_stats.get('recent_accuracy', 0) * 100
                         samples = prediction_stats.get('labeled_predictions', 0)
                         progress = stats.get('system_status', {}).get('progress_to_90_percent', 0)
-                        current_price = alternative_real_client.get_current_price()
+                        current_price = binance_real_client.get_current_price()
                         logger.info(f"📊 Sistema REAL - Precio: ${current_price:.2f}, Muestras: {samples}, Precisión: {accuracy:.1f}%, Progreso: {progress:.1f}%")
                     except Exception as e:
                         logger.error(f"Error obteniendo stats REALES: {e}")
@@ -731,10 +731,10 @@ async def startup_event():
     # Inicializar cliente WebSocket REAL
     try:
         # Añadir callback para datos REALES en tiempo real
-        alternative_real_client.add_callback(real_websocket_data_callback)
+        binance_real_client.add_callback(real_websocket_data_callback)
         
         # Iniciar conexión WebSocket REAL
-        await alternative_real_client.start()
+        await binance_real_client.start()
         logger.info("📡 Cliente WebSocket Binance REAL inicializado")
     except Exception as e:
         logger.error(f"❌ Error inicializando WebSocket REAL: {e}")
@@ -764,7 +764,7 @@ async def shutdown_event():
     
     # Detener cliente WebSocket REAL
     try:
-        await alternative_real_client.stop()
+        await binance_real_client.stop()
         logger.info("📡 Cliente WebSocket REAL detenido")
     except Exception as e:
         logger.error(f"Error deteniendo WebSocket REAL: {e}")
